@@ -34,9 +34,15 @@
   - firstname: ["Chen-Wei"]
     url: https://chenwei891213.github.io/
 
+  - firstname: ["Chia-Jui"]
+    url: https://louischang0126.github.io/
+
 "wu":
   - firstname: ["Chung-Ho"]
     url: https://kkennethwu.github.io/
+
+  - firstname: ["Ting-Lin"]
+    url: https://morris0401.github.io/
 
 "chan":
   - firstname: ["Jiewen"]
@@ -69,3 +75,15 @@
 "tseng":
   - firstname: ["Yu-Chee"]
     url: https://sites.google.com/view/yctseng
+
+"szu-tu":
+  - firstname: ["Li-Zhong"]
+    url: https://sytwu.github.io/
+
+"syu":
+  - firstname: ["He"]
+    url: https://github.com/syu-he
+
+"chao":
+  - firstname: ["Wei-Lun"]
+    url: https://sites.google.com/view/wei-lun-harry-chao
