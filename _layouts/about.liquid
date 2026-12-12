@@ -1,98 +1,218 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
-
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
+<div class="post about-page">
+  <section class="about-hero">
+    <div class="about-hero-text">
+      <header class="post-header">
+        <h1 class="post-title">
+          {% if site.title == 'blank' %}
+            <span class="hero-name-en">{{ site.first_name }}</span>
+            {% if site.middle_name %}
+              <span class="hero-name-en">{{ site.middle_name }}</span>
+            {% endif %}
+            {% if site.last_name %}
+              <span class="hero-name-cjk">{{ site.last_name }}</span>
+            {% endif %}
           {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
+            {{ site.title }}
           {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image max-width=page.profile.image_max_width
-            cache_bust=true
-          %}
+        </h1>
+        {% if page.subtitle %}
+          <p class="hero-subtitle">{{ page.subtitle }}</p>
         {% endif %}
+      </header>
+
+      {% if page.research_interests %}
+        <div class="interest-tags" aria-label="Research Interests">
+          {% for interest in page.research_interests %}
+            <span class="interest-tag">{{ interest }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <!-- Social & Contact Action Pills -->
+      {% if page.social %}
+        <div class="social-pills">
+          {% if site.data.socials.email %}
+            <a class="social-pill" href="mailto:{{ site.data.socials.email }}" title="{{ site.data.socials.email }}">
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <span>Email</span>
+            </a>
+          {% endif %}
+          {% if site.data.socials.scholar_userid %}
+            <a
+              class="social-pill"
+              href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="ai ai-google-scholar" aria-hidden="true"></i>
+              <span>Google Scholar</span>
+            </a>
+          {% endif %}
+          {% if site.data.socials.github_username %}
+            <a
+              class="social-pill"
+              href="https://github.com/{{ site.data.socials.github_username }}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              <span>GitHub</span>
+            </a>
+          {% endif %}
+          {% if site.data.socials.linkedin_username %}
+            <a
+              class="social-pill"
+              href="https://linkedin.com/in/{{ site.data.socials.linkedin_username }}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+              <span>LinkedIn</span>
+            </a>
+          {% endif %}
+          {% if site.data.socials.cv_pdf %}
+            <a class="social-pill" href="{{ site.data.socials.cv_pdf | relative_url }}" target="_blank" rel="noopener noreferrer">
+              <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+              <span>CV</span>
+            </a>
+          {% endif %}
+        </div>
+        {% if site.contact_note %}
+          <div class="contact-note">{{ site.contact_note }}</div>
+        {% endif %}
+      {% endif %}
+    </div>
+
+    {% if page.profile and page.profile.image %}
+      <div class="about-hero-media">
+        {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+        {% if page.profile.image_circular %}
+          {% assign profile_image_class = 'profile-avatar rounded-circle' %}
+        {% else %}
+          {% assign profile_image_class = 'profile-avatar rounded' %}
+        {% endif %}
+        {% capture profile_alt %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
+        {% capture sizes %}(min-width: 768px) 220px, 180px{% endcapture %}
+        {%
+          include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=profile_alt max-width=page.profile.image_max_width
+          cache_bust=true
+        %}
         {% if page.profile.more_info %}
           <div class="more-info">{{ page.profile.more_info }}</div>
         {% endif %}
       </div>
     {% endif %}
+  </section>
 
-    <!-- Social Links (Text-based) -->
-    {% if page.social %}
-      <div class="social" style="margin: 1.5rem 0 2rem 0; font-size: 0.95rem; text-align: left;">
-        <!-- Email line -->
-        {% if site.data.socials.email %}
-          <p style="margin-bottom: 0.5rem;">
-            Email: <a href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>
-          </p>
-        {% endif %}
-
-        <!-- Social links line -->
-        <p style="margin-bottom: 0;">
-          {% if site.data.socials.linkedin_username %}
-            <a href="https://linkedin.com/in/{{ site.data.socials.linkedin_username }}" target="_blank">LinkedIn</a> &nbsp;•&nbsp;
-          {% endif %}
-          {% if site.data.socials.github_username %}
-            <a href="https://github.com/{{ site.data.socials.github_username }}" target="_blank">GitHub</a> &nbsp;•&nbsp;
-          {% endif %}
-          {% if site.data.socials.scholar_userid %}
-            <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}" target="_blank">Google Scholar</a>
-            &nbsp;•&nbsp;
-          {% endif %}
-          {% if site.data.socials.cv_pdf %}
-            <a href="{{ site.data.socials.cv_pdf | relative_url }}" target="_blank">CV</a>
-          {% endif %}
-        </p>
-        {% if site.contact_note %}
-          <div class="contact-note">{{ site.contact_note }}</div>
-        {% endif %}
+  <article>
+    <section class="home-section about-bio" id="about">
+      <div class="section-header">
+        <h2>About</h2>
       </div>
-    {% endif %}
+      <div class="about-bio-content">{{ content }}</div>
+    </section>
 
-    <div class="clearfix">{{ content }}</div>
+    <!-- Timeline -->
+    {% if page.timeline %}
+      <section class="home-section" id="timeline">
+        <div class="section-header">
+          <h2>Timeline</h2>
+        </div>
+        <div class="bio-timeline-grid">
+          {% if page.timeline.education %}
+            <div class="bio-timeline-col">
+              <h3 class="bio-timeline-col-title">
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                <span>Education</span>
+              </h3>
+              <ol class="bio-timeline">
+                {% for item in page.timeline.education %}
+                  <li class="bio-timeline-item">
+                    <div class="bio-timeline-logo">
+                      {% if item.url %}
+                        <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ item.institution }}">
+                          <img src="{{ item.logo | prepend: '/assets/img/logos/' | relative_url }}" alt="{{ item.institution }} logo" loading="lazy">
+                        </a>
+                      {% else %}
+                        <img src="{{ item.logo | prepend: '/assets/img/logos/' | relative_url }}" alt="{{ item.institution }} logo" loading="lazy">
+                      {% endif %}
+                    </div>
+                    <div class="bio-timeline-body">
+                      <span class="bio-timeline-period">{{ item.period }}</span>
+                      <div class="bio-timeline-inst">{{ item.institution }}</div>
+                      <div class="bio-timeline-role">{{ item.role }}</div>
+                    </div>
+                  </li>
+                {% endfor %}
+              </ol>
+            </div>
+          {% endif %}
+
+          {% if page.timeline.experience %}
+            <div class="bio-timeline-col">
+              <h3 class="bio-timeline-col-title">
+                <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                <span>Experience</span>
+              </h3>
+              <ol class="bio-timeline">
+                {% for item in page.timeline.experience %}
+                  <li class="bio-timeline-item">
+                    <div class="bio-timeline-logo">
+                      {% if item.url %}
+                        <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ item.institution }}">
+                          <img src="{{ item.logo | prepend: '/assets/img/logos/' | relative_url }}" alt="{{ item.institution }} logo" loading="lazy">
+                        </a>
+                      {% else %}
+                        <img src="{{ item.logo | prepend: '/assets/img/logos/' | relative_url }}" alt="{{ item.institution }} logo" loading="lazy">
+                      {% endif %}
+                    </div>
+                    <div class="bio-timeline-body">
+                      <span class="bio-timeline-period">{{ item.period }}</span>
+                      <div class="bio-timeline-inst">{{ item.institution }}</div>
+                      <div class="bio-timeline-role">{{ item.role }}</div>
+                    </div>
+                  </li>
+                {% endfor %}
+              </ol>
+            </div>
+          {% endif %}
+        </div>
+      </section>
+    {% endif %}
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
-      </h2>
-      {% include news.liquid limit=true %}
+      <section class="home-section" id="news">
+        <div class="section-header">
+          <h2>News</h2>
+          <a class="section-more-link" href="{{ '/news/' | relative_url }}"> All news <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> </a>
+        </div>
+        {% include news.liquid limit=true %}
+      </section>
     {% endif %}
 
     <!-- Latest posts -->
     {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
+      <section class="home-section" id="posts">
+        <div class="section-header">
+          <h2>Latest Posts</h2>
+          <a class="section-more-link" href="{{ '/blog/' | relative_url }}"> All posts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> </a>
+        </div>
+        {% include latest_posts.liquid %}
+      </section>
     {% endif %}
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
+      <section class="home-section" id="publications">
+        <div class="section-header">
+          <h2>Publications</h2>
+        </div>
+        {% include selected_papers.liquid %}
+      </section>
     {% endif %}
 
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}

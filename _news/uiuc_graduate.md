@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Graduated from UIUC with a MCS degree.
+Graduated from UIUC with an MCS degree.

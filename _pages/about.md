@@ -2,17 +2,47 @@
 layout: about
 title: about
 permalink: /
-subtitle: # Incoming Ph.D student @ NYCU CS
+subtitle: Ph.D. Student in Computer Science · Comp Photo Lab, NYCU
 
 profile:
   align: right
   image: prof_pic_color.png
   image_circular: true # crops the image to make it circular
-  image_max_width: 220px # reduce displayed profile image size
-  # more_info: >
-  #   <p>555 your office number</p>
-  #   <p>123 your address street</p>
-  #   <p>Your City, State 12345</p>
+  image_max_width: 210px # reduce displayed profile image size
+
+research_interests:
+  - 3D/4D Reconstruction & Generation
+  - Physically-Based Rendering
+  - Robotics
+
+timeline:
+  education:
+    - period: Sep 2026 – Jan 2029 (Expected)
+      institution: National Yang Ming Chiao Tung University
+      role: "Ph.D. in Computer Science · Advisor: Prof. Yu-Lun Liu"
+      logo: nycu.svg
+      url: https://www.nycu.edu.tw/
+    - period: Aug 2024 – Dec 2025
+      institution: University of Illinois Urbana-Champaign
+      role: Master of Computer Science (M.C.S.)
+      logo: uiuc.svg
+      url: https://illinois.edu/
+    - period: Sep 2021 – Jan 2025
+      institution: National Yang Ming Chiao Tung University
+      role: B.S. in Computer Science · Ranked 1st / 167
+      logo: nycu.svg
+      url: https://www.nycu.edu.tw/
+  experience:
+    - period: Jul 2025 – Aug 2025
+      institution: AIIU Lab, Academia Sinica
+      role: "Research Assistant · Advisor: Prof. Jun-Cheng Chen"
+      logo: sinica.svg
+      url: https://www.sinica.edu.tw/
+    - period: May 2023 – Aug 2026
+      institution: Comp Photo Lab, NYCU
+      role: "Research Assistant · Advisor: Prof. Yu-Lun Liu"
+      logo: nycu.svg
+      url: https://www.nycu.edu.tw/
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
@@ -28,12 +58,8 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-## About Me
-
-I am currently a Ph.D student at Comp Photo Lab at National Yang Ming Chiao Tung University (NYCU), under the supervision of Prof. [Yu-Lun Liu](https://yulunalexliu.github.io/).
+I am a Ph.D. student in the Comp Photo Lab at National Yang Ming Chiao Tung University (NYCU), advised by Prof. [Yu-Lun Liu](https://yulunalexliu.github.io/). Previously, I earned my Master of Computer Science from the University of Illinois Urbana-Champaign (UIUC) and my B.S. in Computer Science from NYCU.
 
 My research focuses on 3D computer vision and generative models, with a particular interest in physically-based rendering. Recently, I have become interested in applying computer vision techniques to the field of robotics.
 
-I received my Master of Computer Science from the University of Illinois Urbana-Champaign (UIUC) and my Bachelor of Computer Science from NYCU.
-
-I am always open to research collaborations. If you are interested in exploring potential projects together, please feel free to get in touch.
+I am always open to research collaborations—feel free to reach out anytime.

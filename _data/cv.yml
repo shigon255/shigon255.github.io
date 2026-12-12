@@ -1,13 +1,10 @@
 cv:
   name: Yi-Ruei Liu
-  # label: Scientist
   email: ray5233512.cs15@nycu.edu.tw
   location: Hsinchu, Taiwan
-  # image: ""
-  headline:
-    Research Assistant at CPLab @ NYCU, advised by Prof. Yu-Lun Liu.
-    Master of Computer Science from UIUC. Focused on Computer Vision research, particularly in 3D vision and physically based rendering.
-    # Incoming PhD student at National Yang Ming Chiao Tung University (NYCU) with a Master of Computer Science from UIUC. Focused on Computer Vision research, particularly in 3D vision and physically based rendering.
+  headline: >-
+    Ph.D. Student in Computer Science at Comp Photo Lab, NYCU (Advisor: Prof. Yu-Lun Liu).
+    Researching 3D/4D reconstruction and generation, physically-based rendering, and robotics.
 
   social_networks:
     - network: GitHub
@@ -15,29 +12,24 @@ cv:
     - network: LinkedIn
       username: yi-ruei-liu
 
-  # address:
-  #   street: 2712 Broadway St
-  #   city: San Francisco
-  #   region: California
-  #   postalCode: CA 94115
-  #   countryCode: US
-
   sections:
     Education:
       - institution: National Yang Ming Chiao Tung University
         location: Hsinchu, Taiwan
         url: https://www.nycu.edu.tw/
         area: Computer Science
-        studyType: PhD
+        studyType: Ph.D.
         start_date: 2026-09
-        end_date: 2030-06
+        end_date: 2029-01
+        summary: "Advisor: Prof. Yu-Lun Liu"
 
-      - institution: University of Illinois at Urbana-Champaign
-        location: Illinois, US
+      - institution: University of Illinois Urbana-Champaign
+        location: Champaign, IL
         area: Computer Science
-        studyType: Master of Computer Science
-        start_date: 2024-09
-        end_date: 2026-01
+        studyType: Master of Computer Science (M.C.S.)
+        start_date: 2024-08
+        end_date: 2025-12
+        summary: "GPA: 4.0/4.0"
 
       - institution: National Yang Ming Chiao Tung University
         location: Hsinchu, Taiwan
@@ -46,23 +38,50 @@ cv:
         studyType: Bachelor of Computer Science
         start_date: 2021-09
         end_date: 2025-01
+        summary: "GPA: 4.27/4.3 · Ranked 1st out of 167 students · Phi Tau Phi Honor Society (top 1% nationwide)"
 
     Experience:
-      - company: Academia Sinica
+      - company: AIIU Lab, Academia Sinica
         position: Research Assistant
         location: Taipei, Taiwan
-        start_date: 2025-06
-        end_date: 2025-09
-        summary: Led a research project development on synthesizing camera effects from real-world videos.
+        start_date: 2025-07
+        end_date: 2025-08
+        summary: "Advisor: Prof. Jun-Cheng Chen. Led research on synthesizing physics-based camera effects from real-world videos."
 
-      - company: CompPhotoLab, National Yang Ming Chiao Tung University
+      - company: Comp Photo Lab, National Yang Ming Chiao Tung University
         position: Research Assistant
-        location: Hsinchu, Taiwan
+        location: Hsinchu, Taiwan / Remote
         start_date: 2023-05
-        end_date: 2024-06
-        summary: Researched and implemented algorithms for 3D shape reconstruction from single-view images under dynamic lighting.
+        end_date: 2026-08
+        summary: "Advisor: Prof. Yu-Lun Liu. Researched inverse rendering from driving videos, specular scene reconstruction, and urban scene synthesis."
 
     Publications:
+      - title: "VITRO: Extracting Objects Sealed in Refractive Containers with Gaussian Ray Tracing"
+        authors:
+          - Li-Zhong Szu-Tu
+          - Ting-Lin Wu
+          - Chia-Jui Chang
+          - He Syu
+          - Yi-Ruei Liu
+          - Wei-Lun Chao
+          - Yu-Lun Liu
+        journal: Under Review
+        date: Under Review
+        url: https://sytwu.github.io/VITRO/
+        summary: Extracts objects sealed in refractive containers using Gaussian ray tracing and renders the object alone at 394 FPS.
+
+      - title: "BRDFusion: Physics Meets Generation for Urban Scene Inverse Rendering"
+        authors:
+          - Yi-Ruei Liu
+          - Jie-Ying Lee
+          - Zheng-Hui Huang
+          - Yu-Lun Liu
+          - Chih-Hao Lin
+        journal: Under Review
+        date: Under Review
+        url: https://shigon255.github.io/brdfusion-page/
+        summary: Combines physically-based inverse rendering and generative priors for high-quality urban scene inverse rendering and relighting.
+
       - title: "Skyfall-GS: Synthesizing Immersive 3D Urban Scenes from Satellite Imagery"
         authors:
           - Jie-Ying Lee
@@ -77,40 +96,45 @@ cv:
         journal: ECCV
         date: 2026
         url: https://skyfall-gs.jayinnn.dev/
-        summary: The first method to synthesize immersive, real-time navigable 3D urban scenes solely from multi-view satellite imagery.
+        summary: Synthesizes immersive, real-time navigable city-block scale 3D urban scenes solely from multi-view satellite imagery.
 
-      - title: On the Generation and Transformation of Light - A Heuristic Viewpoint
+      - title: "Every Camera Effect, Every Time, All at Once: 4D Gaussian Ray Tracing for Physics-based Camera Effect Data Generation"
         authors:
-          - Albert Einstein
-        journal: Annalen der Physik
-        date: 1905-03
-        url: https://en.wikipedia.org/wiki/Photoelectric_effect%23Einstein%27s_explanation
-        summary: Applied quantum theory to light to explain the photoelectric effect using the concept of light quanta (photons).
+          - Yi-Ruei Liu
+          - You-Zhe Xie
+          - Yu-Hsiang Hsu
+          - I-Sheng Fang
+          - Yu-Lun Liu
+          - Jun-Cheng Chen
+        journal: WACV 2027 · NeurIPS 2025 SpaVLE Workshop (Oral)
+        date: 2025-09
+        url: https://shigon255.github.io/4DGRT-project-page/
+        summary: 4D Gaussian ray tracing framework for generating physically accurate camera effects in dynamic scenes.
 
-      - title: The Foundation of General Relativity
+      - title: "SpectroMotion: Dynamic 3D Reconstruction of Specular Scenes"
         authors:
-          - Albert Einstein
-        journal: Annalen der Physik
-        date: 1916-03
-        url: https://en.wikipedia.org/wiki/General_relativity
-        summary: Published the foundational theory of general relativity, making him internationally famous.
+          - Cheng-De Fan
+          - Chen-Wei Chang
+          - Yi-Ruei Liu
+          - Jie-Ying Lee
+          - Jiun-Long Huang
+          - Yu-Chee Tseng
+          - Yu-Lun Liu
+        journal: CVPR
+        date: 2025
+        url: https://cdfan0627.github.io/spectromotion/
+        summary: Dynamic 3D Gaussian Splatting method combining physically-based rendering and deformation fields for reflective scenes.
 
     Skills:
-      - label: Computer Vision
-        details: 3D Reconstruction, 3D Gaussian Splatting, Physics-based Rendering, Inverse Rendering
+      - label: Proficient
+        details: Python, PyTorch, Git
+      - label: Working Knowledge
+        details: CUDA, C/C++, Linux, Blender, ComfyUI
 
     Languages:
-      - name: German
+      - name: Mandarin
         level: Native
-
       - name: English
-        level: Fluent
-
-    Interests:
-      - label: Physics
-        details: Quantum Mechanics, Quantum Computing, Quantum Information, Quantum Cryptography, Quantum Communication, Quantum Teleportation
-
-    Selected Honors:
-      - bullet: Machine Learning Certificate, Stanford University (2018)
-      - bullet: Quantum Computing Certificate, Stanford University (2018)
-      - bullet: Quantum Information Certificate, Stanford University (2018)
+        level: TOEFL 5.5/6.0
+      - name: Japanese
+        level: JLPT N1

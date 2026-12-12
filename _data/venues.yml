@@ -1,9 +1,11 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#00369f"
+"CVPR":
+  color: "#0f4c81"
 
-"PhysRev":
-  url: https://journals.aps.org/
+"ECCV":
+  color: "#0f4c81"
 
-"Vision":
-  color: "#009f36"
+"WACV":
+  color: "#0f4c81"
+
+"Under Review":
+  color: "#64748b"

@@ -4,6 +4,10 @@
 
 @use "variables" as v;
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   padding-bottom: 70px;
   color: var(--global-text-color);
@@ -14,8 +18,9 @@ body {
   h3,
   h4,
   h5,
-  h6 {
-    scroll-margin-top: 66px;
+  h6,
+  section[id] {
+    scroll-margin-top: 74px;
   }
 }
 

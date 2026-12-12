@@ -6,19 +6,28 @@
 
 :root {
   color-scheme: light;
-  --global-bg-color: #{v.$white-color};
+  --global-bg-color: #fafbfc;
   --global-code-bg-color: #{v.$code-bg-color-light};
-  --global-text-color: #{v.$black-color};
-  --global-text-color-light: #{v.$grey-color};
+  --global-text-color: #111827;
+  --global-text-color-light: #526071;
   --global-theme-color: #0f4c81;
   --global-link-color: #0b63c5;
   --global-hover-color: #0f4c81;
   --global-hover-text-color: #{v.$white-color};
+  --global-accent-soft: rgba(15, 76, 129, 0.08);
+  --global-accent-border: rgba(15, 76, 129, 0.24);
+  --global-surface-muted: #f1f5f9;
+  --global-navbar-bg: rgba(250, 251, 252, 0.88);
+  --global-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --global-card-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 12px 28px rgba(15, 76, 129, 0.08);
+  --global-honor-bg: #fef3c7;
+  --global-honor-text: #92400e;
+  --global-honor-border: #fcd34d;
   --global-footer-bg-color: #{v.$grey-color-dark};
   --global-footer-text-color: #{v.$grey-color-light};
   --global-footer-link-color: #{v.$white-color};
   --global-distill-app-color: #{v.$grey-color};
-  --global-divider-color: rgba(0, 0, 0, 0.1);
+  --global-divider-color: rgba(15, 23, 42, 0.09);
   --global-card-bg-color: #{v.$white-color};
   --global-highlight-color: #ea580c;
   --global-back-to-top-bg-color: rgba(
@@ -77,20 +86,29 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --global-bg-color: #{v.$grey-color-dark};
+  --global-bg-color: #111317;
   --global-code-bg-color: #{v.$code-bg-color-dark};
-  --global-text-color: #{v.$grey-color-light};
-  --global-text-color-light: #{v.$grey-color};
+  --global-text-color: #e6edf3;
+  --global-text-color-light: #9aa5b1;
   --global-theme-color: #4cc9b0;
   --global-link-color: #6fe3cf;
   --global-hover-color: #4cc9b0;
-  --global-hover-text-color: #{v.$white-color};
+  --global-hover-text-color: #0b1215;
+  --global-accent-soft: rgba(76, 201, 176, 0.12);
+  --global-accent-border: rgba(76, 201, 176, 0.3);
+  --global-surface-muted: #1e232b;
+  --global-navbar-bg: rgba(17, 19, 23, 0.86);
+  --global-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.2);
+  --global-card-shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(76, 201, 176, 0.24);
+  --global-honor-bg: rgba(245, 158, 11, 0.14);
+  --global-honor-text: #fbbf24;
+  --global-honor-border: rgba(245, 158, 11, 0.35);
   --global-footer-bg-color: #{v.$grey-color-light};
   --global-footer-text-color: #{v.$grey-color-dark};
   --global-footer-link-color: #{v.$black-color};
   --global-distill-app-color: #{v.$grey-color-light};
-  --global-divider-color: #424246;
-  --global-card-bg-color: #{v.$grey-900};
+  --global-divider-color: rgba(255, 255, 255, 0.09);
+  --global-card-bg-color: #181c22;
   --global-back-to-top-bg-color: rgba(
     #{color.channel(v.$white-color, "red", v.$space: rgb)},
     #{color.channel(v.$white-color, "green", v.$space: rgb)},

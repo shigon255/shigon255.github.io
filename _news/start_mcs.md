@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Started my Master of Computer Science (MCS) degree at the UIUC.
+Started my Master of Computer Science (MCS) degree at UIUC.

@@ -5,7 +5,7 @@
 @use "variables" as v;
 
 .publications {
-  margin-top: 2rem;
+  margin-top: 0.5rem;
 
   h1 {
     color: var(--global-theme-color);
@@ -24,10 +24,12 @@
   }
 
   h2.bibliography {
-    color: var(--global-divider-color);
+    color: var(--global-text-color-light);
     border-top: 1px solid var(--global-divider-color);
     padding-top: 1rem;
     margin-top: 2rem;
+    font-size: 1.25rem;
+    font-weight: 600;
     text-align: right;
   }
 
@@ -37,13 +39,45 @@
     margin-top: 0;
 
     li {
-      margin-bottom: 1rem;
+      margin-bottom: 1.35rem;
+
+      .pub-card {
+        background-color: var(--global-card-bg-color);
+        border: 1px solid var(--global-divider-color);
+        border-radius: 14px;
+        padding: 1.15rem;
+        box-shadow: var(--global-card-shadow);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          border-color 0.2s ease;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: var(--global-card-shadow-hover);
+          border-color: var(--global-accent-border);
+        }
+      }
+
+      .pub-media {
+        padding-right: 1.25rem;
+      }
+
+      .pub-media-frame {
+        border-radius: 10px;
+        overflow: hidden;
+        background-color: var(--global-surface-muted);
+        border: 1px solid var(--global-divider-color);
+
+        figure {
+          margin: 0;
+        }
+      }
 
       .preview {
-        display: inline-block;
-        max-width: 100%;
-        height: auto;
+        display: block;
         width: 100%;
+        max-width: 100%;
         height: auto;
         object-fit: cover;
       }
@@ -52,45 +86,110 @@
         display: block;
       }
 
-      .abbr {
-        margin-bottom: 0.5rem;
+      .pub-body {
+        display: flex;
+        flex-direction: column;
+      }
 
-        abbr {
-          display: inline-block;
-          background-color: var(--global-theme-color);
-          margin-bottom: 0.5rem;
-          color: var(--global-card-bg-color) !important;
+      .pub-badges-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.45rem;
+        margin-bottom: 0.45rem;
+      }
 
-          a {
-            color: white;
+      .pub-venue-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.16rem 0.6rem;
+        border-radius: 6px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #ffffff;
+        background-color: var(--global-theme-color);
+        line-height: 1.35;
 
-            &:hover {
-              text-decoration: none;
-            }
+        a {
+          color: #ffffff;
+          text-decoration: none;
+
+          &:hover {
+            text-decoration: underline;
           }
         }
+      }
 
-        .award {
-          color: var(--global-theme-color) !important;
-          border: 1px solid var(--global-theme-color);
+      .pub-honor-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.16rem 0.6rem;
+        border-radius: 6px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        color: var(--global-honor-text);
+        background-color: var(--global-honor-bg);
+        border: 1px solid var(--global-honor-border);
+        line-height: 1.35;
+
+        i {
+          font-size: 0.85em;
+          color: var(--global-honor-text);
         }
       }
 
       .title {
-        font-weight: bolder;
+        font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+        font-weight: 700;
         font-size: 1.08rem;
-        line-height: 1.35;
+        line-height: 1.38;
+        margin-bottom: 0.35rem;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+
+        a {
+          color: var(--global-text-color);
+          text-decoration: none;
+          transition: color 0.15s ease;
+
+          &:hover {
+            color: var(--global-theme-color);
+            text-decoration: none;
+          }
+        }
       }
 
       .author {
-        font-size: 1.02rem;
+        font-size: 0.91rem;
+        line-height: 1.5;
+        color: var(--global-text-color-light);
+        margin-bottom: 0.28rem;
 
         a {
-          border-bottom: 1px dashed var(--global-theme-color);
+          color: inherit;
+          border-bottom: 1px dashed var(--global-divider-color);
+          text-decoration: none;
+          transition:
+            color 0.15s ease,
+            border-color 0.15s ease;
 
           &:hover {
+            color: var(--global-theme-color);
+            border-bottom-color: var(--global-theme-color);
             border-bottom-style: solid;
             text-decoration: none;
+          }
+        }
+
+        .author-self {
+          color: var(--global-text-color);
+          font-weight: 600;
+
+          a {
+            color: var(--global-text-color);
+            border-bottom: 1px solid var(--global-theme-color);
           }
         }
 
@@ -111,34 +210,92 @@
         }
       }
 
+      .periodical {
+        font-size: 0.87rem;
+        color: var(--global-text-color-light);
+        margin-bottom: 0.45rem;
+
+        em {
+          color: var(--global-text-color-light);
+        }
+      }
+
+      .description {
+        font-size: 0.91rem;
+        line-height: 1.58;
+        color: var(--global-text-color-light);
+        margin-bottom: 0.7rem;
+
+        p {
+          margin-bottom: 0;
+          color: var(--global-text-color-light);
+          text-wrap: pretty;
+        }
+      }
+
       .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: auto;
+
         a.btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.34rem;
           color: var(--global-text-color);
-          border: 1px solid var(--global-text-color);
-          font-size: 0.92rem;
-          padding-left: 1rem;
-          padding-right: 1rem;
-          padding-top: 0.25rem;
-          padding-bottom: 0.25rem;
-          margin-left: 0;
+          background-color: var(--global-surface-muted);
+          border: 1px solid var(--global-divider-color);
+          border-radius: 7px;
+          font-size: 0.79rem;
+          font-weight: 500;
+          text-transform: none;
+          letter-spacing: 0;
+          padding: 0.26rem 0.68rem;
+          margin: 0;
+          line-height: 1.35;
+          transition:
+            color 0.15s ease,
+            background-color 0.15s ease,
+            border-color 0.15s ease;
+
+          i {
+            font-size: 0.92em;
+            color: var(--global-theme-color);
+          }
 
           &:hover {
             color: var(--global-theme-color);
             border-color: var(--global-theme-color);
+            background-color: var(--global-accent-soft);
+            text-decoration: none;
           }
         }
+
+        a.pub-btn-primary.btn {
+          background-color: var(--global-accent-soft);
+          border-color: var(--global-accent-border);
+          color: var(--global-theme-color);
+          font-weight: 600;
+
+          &:hover {
+            background-color: var(--global-theme-color);
+            border-color: var(--global-theme-color);
+            color: var(--global-hover-text-color);
+
+            i {
+              color: var(--global-hover-text-color);
+            }
+          }
+        }
+
         a.award.btn {
           border-color: var(--global-highlight-color);
         }
       }
 
-      .periodical,
-      .description {
-        font-size: 1.02rem;
-      }
-
       .badges {
-        padding-bottom: 0.5rem;
+        padding-top: 0.45rem;
         span {
           display: inline-block;
           color: v.$black-color;
@@ -153,50 +310,76 @@
       }
 
       .hidden {
-        font-size: 0.875rem;
+        font-size: 0.84rem;
         max-height: 0px;
         overflow: hidden;
         text-align: justify;
-        transition-property: 0.15s ease;
-        -moz-transition: 0.15s ease;
-        -ms-transition: 0.15s ease;
-        -o-transition: 0.15s ease;
-        transition: all 0.15s ease;
+        transition:
+          max-height 0.2s ease,
+          margin-top 0.2s ease;
 
         p {
-          line-height: 1.4em;
+          line-height: 1.45em;
           margin: 10px;
         }
 
         pre {
-          font-size: 1em;
-          line-height: 1.4em;
-          padding: 10px;
+          font-size: 0.82rem;
+          line-height: 1.45em;
+          padding: 0.75rem 0.9rem;
+          margin: 0;
+          border-radius: 8px;
+          background-color: var(--global-code-bg-color);
+          overflow-x: auto;
         }
       }
 
       .hidden.open {
         max-height: 100em;
-        transition-property: 0.15s ease;
-        -moz-transition: 0.15s ease;
-        -ms-transition: 0.15s ease;
-        -o-transition: 0.15s ease;
-        transition: all 0.15s ease;
+        margin-top: 0.75rem;
+        transition:
+          max-height 0.25s ease,
+          margin-top 0.2s ease;
       }
 
       div.abstract.hidden {
-        border: dashed 1px var(--global-bg-color);
+        border: dashed 1px transparent;
+        border-radius: 8px;
       }
 
       div.abstract.hidden.open {
-        border-color: var(--global-text-color);
+        border-color: var(--global-divider-color);
+      }
+
+      div.bibtex.hidden.open {
+        border: 1px solid var(--global-divider-color);
+        border-radius: 8px;
       }
     }
+
     div.award.hidden {
-      border: dashed 1px var(--global-bg-color);
+      border: dashed 1px transparent;
     }
+
     div.award.hidden.open {
       border-color: var(--global-highlight-color);
+    }
+  }
+}
+
+@media (max-width: 767.98px) {
+  .publications {
+    ol.bibliography {
+      li {
+        .pub-card {
+          padding: 0.95rem;
+        }
+
+        .pub-media {
+          padding-right: 0;
+          margin-bottom: 0.9rem;
+        }
+      }
     }
   }
 }
