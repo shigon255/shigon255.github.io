@@ -4,6 +4,7 @@ A simple, clean, and responsive Jekyll theme for academics.
 
 ## Quick Links by Role
 
+- **Editing this personal site?** → Read [`EDITING_RULES.md`](EDITING_RULES.md) first (site-specific layout, venue badges, timeline, CV sync, and local preview rules)
 - **Are you a coding agent?** → Read [`.github/copilot-instructions.md`](.github/copilot-instructions.md) first (tech stack, build, CI/CD, common pitfalls & solutions)
 - **Customizing the site?** → See [`.github/agents/customize.agent.md`](.github/agents/customize.agent.md)
 - **Writing documentation?** → See [`.github/agents/docs.agent.md`](.github/agents/docs.agent.md)

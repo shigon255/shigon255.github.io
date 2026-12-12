@@ -182,6 +182,7 @@ exclude:
   - Dockerfile
   - docker-compose.yml
   - docker-compose-slim.yml
+  - EDITING_RULES.md
   - FAQ.md
   - Gemfile
   - Gemfile.lock
