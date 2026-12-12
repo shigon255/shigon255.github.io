@@ -56,6 +56,7 @@ Personal maintenance and style conventions for Yi-Ruei Liu's academic website.
 
 - **Local preview (Docker)**:
   If port `8080` is occupied (e.g., by `searxng`), bind to `8082`:
+
   ```bash
   docker run --rm --name al-folio-preview -p 8082:8080 -p 35729:35729 \
     -v "$PWD:/srv/jekyll" -e JEKYLL_ENV=development amirpourmand/al-folio:v0.16.3
@@ -69,6 +70,7 @@ Personal maintenance and style conventions for Yi-Ruei Liu's academic website.
     ```bash
     docker rm -f al-folio-preview
     ```
+
 - **Prettier (mandatory before commit)**:
   ```bash
   node node_modules/prettier/bin/prettier.cjs --write <modified-files>
